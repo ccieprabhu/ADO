@@ -1,0 +1,18 @@
+{
+  "source_org": "https://dev.azure.com/oldOrg",
+  "target_org": "https://dev.azure.com/newOrg",
+  "projects": [
+    {
+      "source_project": "ProjectA",
+      "target_project": "ProjectA"
+    },
+    {
+      "source_project": "ProjectB",
+      "target_project": "ProjectB"
+    }
+  ],
+  "feeds": {
+    "source_feed": "old-feed",
+    "target_feed": "new-feed"
+  }
+}

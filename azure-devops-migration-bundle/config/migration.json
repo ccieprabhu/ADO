@@ -1,0 +1,48 @@
+{
+  "Version": "11.10",
+  "Source": {
+    "Collection": "https://dev.azure.com/oldOrg/",
+    "Project": "OldProject",
+    "ReflectedWorkItemIDFieldName": "Custom.ReflectedWorkItemId"
+  },
+  "Target": {
+    "Collection": "https://dev.azure.com/newOrg/",
+    "Project": "NewProject",
+    "ReflectedWorkItemIDFieldName": "Custom.ReflectedWorkItemId"
+  },
+  "CommonEnrichersConfig": {
+    "NodeStructureEnricher": {
+      "$type": "NodeStructuresMigrationConfig",
+      "Enabled": true,
+      "PrefixProjectToNodes": false,
+      "BasePaths": [
+        "Area",
+        "Iteration"
+      ],
+      "AreaMaps": "config/mapping/area-iteration-mapping.csv",
+      "IterationMaps": "config/mapping/area-iteration-mapping.csv"
+    }
+  },
+  "FieldMaps": [
+    {
+      "$type": "FieldBlankMapConfig",
+      "targetField": "Custom.ReflectedWorkItemId"
+    }
+  ],
+  "Processors": [
+    {
+      "$type": "WorkItemMigrationConfig",
+      "Enabled": true,
+      "PauseAfterEachWorkItem": false,
+      "AttachmentMigration": true,
+      "AttachmentWorkingPath": "attachments",
+      "LinkMigration": true,
+      "UpdateCreatedDate": false,
+      "UpdateCreatedBy": false,
+      "BuildFieldTable": false,
+      "ReplayRevisions": true,
+      "WIQLQueryBit": "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project ORDER BY [System.ChangedDate] ASC",
+      "WorkItemCreateRetryLimit": 5
+    }
+  ]
+}
